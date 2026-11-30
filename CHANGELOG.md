@@ -8,6 +8,7 @@ IMPROVEMENTS
 BUG FIXES
 
 - rtp: fix typos in the FF02 and 9952 error code descriptions
+- rtp: zero-pad MessageID, TransactionID, and BusinessID fields so IDs are always 35 characters
 
 ## v0.12.1 (Released 2026-08-07)
 
