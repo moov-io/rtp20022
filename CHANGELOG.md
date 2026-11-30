@@ -11,6 +11,7 @@ BUG FIXES
 - rtp: zero-pad MessageID, TransactionID, and BusinessID fields so IDs are always 35 characters
 - rtp: fix boundary checks in ValidateMin/MaxInclusive and ValidateMin/MaxExclusive
 - rtp: anchor ValidatePattern so XSD patterns must match the entire value
+- rtp: convert ISODateTime to US Eastern time before writing it
 
 ## v0.12.1 (Released 2026-08-07)
 
