@@ -70,7 +70,7 @@ func ValidateLength(value string, length int) error {
 func ValidateMinLength(value string, minLength int) error {
 	var strLength = utf8.RuneCountInString(value)
 	if strLength < minLength {
-		return fmt.Errorf("%s fails validation with length %v >= required minLength %v", value, strLength, minLength)
+		return fmt.Errorf("%s fails validation with length %v < required minLength %v", value, strLength, minLength)
 	}
 	return nil
 }
@@ -78,7 +78,7 @@ func ValidateMinLength(value string, minLength int) error {
 func ValidateMaxLength(value string, maxLength int) error {
 	var strLength = utf8.RuneCountInString(value)
 	if strLength > maxLength {
-		return fmt.Errorf("%s fails validation with length %v <= required maxLength %v", value, strLength, maxLength)
+		return fmt.Errorf("%s fails validation with length %v > required maxLength %v", value, strLength, maxLength)
 	}
 	return nil
 }
@@ -116,7 +116,7 @@ func ValidateFractionDigits(value string, maxValue int) error {
 	if len(splt) > 1 {
 		var strLength = utf8.RuneCountInString(splt[1])
 		if strLength > maxValue {
-			return fmt.Errorf("%s fails validation with length %v <= required fractionDigits %v", value, strLength, maxValue)
+			return fmt.Errorf("%s fails validation with length %v > required fractionDigits %v", value, strLength, maxValue)
 		}
 	}
 	return nil
@@ -126,7 +126,7 @@ func ValidateTotalDigits(value string, maxValue int) error {
 	str := strings.ReplaceAll(value, ".", "")
 	var strLength = utf8.RuneCountInString(str)
 	if strLength > maxValue {
-		return fmt.Errorf("%s fails validation with length %v <= required totalDigits %v", value, strLength, maxValue)
+		return fmt.Errorf("%s fails validation with length %v > required totalDigits %v", value, strLength, maxValue)
 	}
 	return nil
 }

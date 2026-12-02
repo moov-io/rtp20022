@@ -76,6 +76,7 @@ func TestValidateMinLength(t *testing.T) {
 	require.Error(t, rtp.ValidateMinLength("abcd", minLength))
 	require.NoError(t, rtp.ValidateMinLength("abµde", minLength))
 	require.Error(t, rtp.ValidateMinLength("abµd", minLength))
+	require.ErrorContains(t, rtp.ValidateMinLength("abcd", minLength), "abcd fails validation with length 4 < required minLength 5")
 }
 
 func TestValidateMaxLength(t *testing.T) {
@@ -84,6 +85,7 @@ func TestValidateMaxLength(t *testing.T) {
 	require.Error(t, rtp.ValidateMaxLength("abcdef", maxLength))
 	require.NoError(t, rtp.ValidateMaxLength("abµde", maxLength))
 	require.Error(t, rtp.ValidateMaxLength("abµdef", maxLength))
+	require.ErrorContains(t, rtp.ValidateMaxLength("abcdef", maxLength), "abcdef fails validation with length 6 > required maxLength 5")
 }
 
 func TestValidateMinInclusive(t *testing.T) {
@@ -118,12 +120,12 @@ func TestValidateFractionDigits(t *testing.T) {
 	maxVal := 5
 	require.NoError(t, rtp.ValidateFractionDigits("3.1415", maxVal))
 	require.NoError(t, rtp.ValidateFractionDigits("3.14159", maxVal))
-	require.Error(t, rtp.ValidateFractionDigits("3.141592", maxVal))
+	require.ErrorContains(t, rtp.ValidateFractionDigits("3.141592", maxVal), "3.141592 fails validation with length 6 > required fractionDigits 5")
 }
 
 func TestValidateTotalDigits(t *testing.T) {
 	maxVal := 5
 	require.NoError(t, rtp.ValidateTotalDigits("3.141", maxVal))
 	require.NoError(t, rtp.ValidateTotalDigits("3.1415", maxVal))
-	require.Error(t, rtp.ValidateTotalDigits("3.14159", maxVal))
+	require.ErrorContains(t, rtp.ValidateTotalDigits("3.14159", maxVal), "3.14159 fails validation with length 6 > required totalDigits 5")
 }
