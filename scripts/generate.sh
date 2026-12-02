@@ -1,14 +1,22 @@
 #!/bin/bash
 set -e
 
-moovio_xsd2go convert \
+# The generator versions are pinned so that this script makes the committed
+# gen/ code. Keep them the same as in the makefile. Update them only together
+# with a regeneration.
+XSD2GO_VERSION="${XSD2GO_VERSION:-v0.0.0-20261021193221-ef1732ddf011}"
+GOIMPORTS_VERSION="${GOIMPORTS_VERSION:-v0.53.0}"
+xsd2go="go run github.com/moov-io/xsd2go/cli/moovio_xsd2go@${XSD2GO_VERSION}"
+goimports="go run golang.org/x/tools/cmd/goimports@${GOIMPORTS_VERSION}"
+
+$xsd2go convert \
    xsd/xmldsig-core-schema.xsd \
    github.com/moov-io/rtp20022 \
    gen \
    --template-name=internal/templates/rtp20022/xmldsig.tgo \
    --xmlns-override="http://www.w3.org/2000/09/xmldsig#=xmldsig"
 
-moovio_xsd2go convert \
+$xsd2go convert \
    xsd/messages.xsd \
    github.com/moov-io/rtp20022 \
    gen \
@@ -42,8 +50,5 @@ moovio_xsd2go convert \
 
 # run go fmt and goimports for every generated file
 files=($(find ./gen -name '*.go'))
-for file in "${files[@]}"
-do
-    gofmt -w $file
-    goimports -w $file
-done
+gofmt -w "${files[@]}"
+$goimports -w "${files[@]}"

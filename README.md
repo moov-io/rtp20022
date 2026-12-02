@@ -134,11 +134,10 @@ ID helpers for writing messages are in `pkg/rtp`, including `MessageID`, `Instru
 The types in `gen/` are produced by [moov-io/xsd2go](https://github.com/moov-io/xsd2go) from the XSDs in `xsd/`, not by `aqwari.net/xml/cmd/xsdgen`. To regenerate:
 
 ```
-make install-generator
 make generate
 ```
 
-`make install-generator` installs `moovio_xsd2go` and `goimports`. `make generate` runs `scripts/generate.sh`, then formats the generated files.
+`make generate` runs `scripts/generate.sh`, which runs pinned versions of `moovio_xsd2go` and `goimports` with `go run` and then formats the generated files. `make check-generate` fails if regenerating changes the committed `gen/` code; CI runs it on every pull request. To update the generator, change the versions in both the `makefile` and `scripts/generate.sh` and commit the regenerated code with them. `make install-generator` still installs the same pinned versions if you want the binaries on your `PATH`.
 
 ## Getting Help
 
