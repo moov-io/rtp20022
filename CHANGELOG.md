@@ -1,4 +1,4 @@
-## Unreleased
+## v0.12.5 (Released 2026-12-02)
 
 IMPROVEMENTS
 
@@ -12,6 +12,10 @@ BUG FIXES
 - rtp: fix boundary checks in ValidateMin/MaxInclusive and ValidateMin/MaxExclusive
 - rtp: anchor ValidatePattern so XSD patterns must match the entire value
 - rtp: convert ISODateTime to US Eastern time before writing it
+
+BUILD
+
+- Update the Go dependencies to their latest versions, including moov-io/base v0.68.4
 
 ## v0.12.1 (Released 2026-08-07)
 
