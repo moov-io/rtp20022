@@ -17,7 +17,7 @@ import (
 //
 // Example: M2015111511021200201BFFF00000000001
 func MessageID(ts time.Time, participantID string, serial string, messageSerialFunc SerialGenerator) string {
-	creationDate := ts.Format("20060102")
+	creationDate := inEastern(ts).Format("20060102")
 	messageSerial := pickGenerator(messageSerialFunc, NumericSerialNumber)(11)
 
 	return fmt.Sprintf("M%s%011.11sB%03.3s%011.11s", creationDate, participantID, serial, messageSerial)
@@ -32,7 +32,7 @@ func MessageID(ts time.Time, participantID string, serial string, messageSerialF
 //
 // Example: 2016021810064302120020101B61NHTCSG6
 func AdmnMessageID(ts time.Time, participantID string, serialFunc SerialGenerator) string {
-	timestamp := ts.Format("20060102150405")
+	timestamp := inEastern(ts).Format("20060102150405")
 	partID := fmt.Sprintf("%011.11s", participantID)
 	serial := pickGenerator(serialFunc, AlphaSerialNumber)(10)
 

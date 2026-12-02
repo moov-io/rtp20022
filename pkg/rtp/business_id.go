@@ -17,7 +17,7 @@ import (
 //
 // Example: B20171112021200201A1BHEA00000000011
 func BusinessID(ts time.Time, participantID, bankField string, serialFunc SerialGenerator) string {
-	timestamp := ts.Format("20060102")
+	timestamp := inEastern(ts).Format("20060102")
 	partID := fmt.Sprintf("%011.11s", participantID)
 	bank := fmt.Sprintf("%03.3s", bankField)
 	serial := pickGenerator(serialFunc, NumericSerialNumber)(11)

@@ -27,3 +27,12 @@ func Eastern() *time.Location {
 	})
 	return eastern
 }
+
+// inEastern converts ts to US Eastern time, as RTP requires for every
+// timestamp and date it carries. The zero time is returned unchanged.
+func inEastern(ts time.Time) time.Time {
+	if ts.IsZero() {
+		return ts
+	}
+	return ts.In(Eastern())
+}

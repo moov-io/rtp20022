@@ -98,9 +98,5 @@ func (t *xsdDateTime) UnmarshalText(text []byte) error {
 // The output has no UTC offset, so values in other locations are converted
 // first. The zero time is written unchanged.
 func (t xsdDateTime) MarshalText() ([]byte, error) {
-	tt := time.Time(t)
-	if !tt.IsZero() {
-		tt = tt.In(Eastern())
-	}
-	return _marshalTime(tt, "2006-01-02T15:04:05")
+	return _marshalTime(inEastern(time.Time(t)), "2006-01-02T15:04:05")
 }
