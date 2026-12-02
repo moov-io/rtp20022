@@ -4,7 +4,6 @@ import (
 	"crypto/rand"
 	"encoding/base32"
 	"fmt"
-	"math/big"
 	"time"
 )
 
@@ -45,11 +44,28 @@ const (
 
 // RandomSerial will generate an alphanumeric serial number from cryptographic random data
 func RandomSerial(length int) string {
-	max := big.NewInt(int64(len(serialCharset)))
-	serialNumber := make([]byte, length)
-	for i := range serialNumber {
-		randIndex, _ := rand.Int(rand.Reader, max)
-		serialNumber[i] = serialCharset[randIndex.Int64()]
+	if length <= 0 {
+		return ""
+	}
+
+	// Reject bytes at or above the largest multiple of len(serialCharset)
+	// so every character is equally likely.
+	limit := byte(256 - 256%len(serialCharset))
+
+	serialNumber := make([]byte, 0, length)
+	buf := make([]byte, length)
+	for len(serialNumber) < length {
+		// Since Go 1.24 crypto/rand.Read never returns an error and always fills buf.
+		_, _ = rand.Read(buf)
+		for _, b := range buf {
+			if b >= limit {
+				continue
+			}
+			serialNumber = append(serialNumber, serialCharset[int(b)%len(serialCharset)])
+			if len(serialNumber) == length {
+				break
+			}
+		}
 	}
 	return string(serialNumber)
 }
