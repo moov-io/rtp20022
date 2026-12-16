@@ -1,3 +1,10 @@
+## v0.12.6 (Released 2026-12-10)
+
+BUILD
+
+- Update the moov-io modules: github.com/moov-io/base to v0.69.0 (#187)
+- chore(deps): update the Go toolchain directive to v1.27.5 (#186)
+
 ## v0.12.5 (Released 2026-12-02)
 
 IMPROVEMENTS
@@ -16,6 +23,29 @@ BUG FIXES
 BUILD
 
 - Update the Go dependencies to their latest versions, including moov-io/base v0.68.4
+
+## v0.12.4 (Released 2026-11-23)
+
+IMPROVEMENTS
+
+- docs: add Go library usage examples and record v0.12 releases (#172)
+
+BUILD
+
+- Update moov-io/base to v0.68.3
+
+## v0.12.3 (Released 2026-11-18)
+
+BUILD
+
+- Update the Go dependencies: Go 1.26.0 with toolchain 1.27.4, and github.com/moov-io/base v0.68.2
+- Update CI configuration and repository files. This release has no library code changes from v0.12.2.
+
+## v0.12.2 (Tagged 2026-11-18, no GitHub release)
+
+IMPROVEMENTS
+
+- rtp: add RemapReasonFromAdditionalInfo to classify TCH proprietary 1100 rejects from vendor AddtlInf (#171)
 
 ## v0.12.1 (Released 2026-08-07)
 
