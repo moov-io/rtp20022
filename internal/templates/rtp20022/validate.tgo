@@ -64,6 +64,9 @@ import (
 					rtp.AddError(&errs, baseName+".{{ .GoName }}", v.{{ .GoName }}.Validate())
 				{{ if eq .Use "optional" }} } {{ end }}
 			{{- end }}
+			{{- if or (eq .GoName "ActiveCurrencyAndAmount") (eq .GoName "ActiveOrHistoricCurrencyAndAmount") }}
+				rtp.AddError(&errs, baseName+".Value", rtp.Amount(v.Value).Validate())
+			{{- end }}
 			{{- range .Elements }}
 				{{ if eq .MinOccurs "0" }}if v.{{ .GoName }} != nil { {{ end }}
 					{{- if eq .GoTypeName "SignatureEnvelope" -}}

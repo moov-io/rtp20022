@@ -9,6 +9,8 @@ func (a Amount) MarshalText() ([]byte, error) {
 }
 
 func (a Amount) Validate() error {
-	_, err := a.MarshalText()
-	return err
+	if !(a >= 0.01 && a < 1e16) {
+		return fmt.Errorf("%v fails validation as it is not >= minInclusive 0.01 with at most 18 totalDigits", float64(a))
+	}
+	return nil
 }

@@ -29,6 +29,7 @@ func (v ActiveOrHistoricCurrencyAndAmount) Validate() error {
 
 	rtp.AddError(&errs, baseName+".Ccy", v.Ccy.Validate())
 
+	rtp.AddError(&errs, baseName+".Value", rtp.Amount(v.Value).Validate())
 	if errs.Empty() {
 		return nil
 	}

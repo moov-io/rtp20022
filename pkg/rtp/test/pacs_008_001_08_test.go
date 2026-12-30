@@ -181,4 +181,8 @@ func TestWritePacs008(t *testing.T) {
 
 	assert.Equal(t, string(expected), fmt.Sprintf("%s%s\n", xml.Header, string(output)))
 	assert.NoError(t, input.CreditTransfer.Validate())
+
+	invalid := *pacs008Constant
+	invalid.FIToFICstmrCdtTrf.GrpHdr.TtlIntrBkSttlmAmt.Value = 0
+	assert.ErrorContains(t, invalid.Validate(), "ActiveCurrencyAndAmount.Value: 0 fails validation as it is not >= minInclusive 0.01")
 }

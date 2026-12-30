@@ -2,6 +2,7 @@ package rtp_test
 
 import (
 	"encoding/xml"
+	"math"
 	"testing"
 
 	"github.com/moov-io/rtp20022/pkg/rtp"
@@ -37,4 +38,11 @@ func TestAmountFormat(t *testing.T) {
 func TestAmountValidate(t *testing.T) {
 	var amt = rtp.Amount(634)
 	require.NoError(t, amt.Validate())
+
+	require.NoError(t, rtp.Amount(0.01).Validate())
+	require.NoError(t, rtp.Amount(9_999_999_999_999_998).Validate())
+
+	for _, invalid := range []rtp.Amount{0, -634, 0.009, 1e16, rtp.Amount(math.NaN()), rtp.Amount(math.Inf(1))} {
+		require.ErrorContains(t, invalid.Validate(), "fails validation as it is not >= minInclusive 0.01 with at most 18 totalDigits")
+	}
 }
