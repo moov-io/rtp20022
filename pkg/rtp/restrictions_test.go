@@ -121,6 +121,8 @@ func TestValidateFractionDigits(t *testing.T) {
 	require.NoError(t, rtp.ValidateFractionDigits("3.1415", maxVal))
 	require.NoError(t, rtp.ValidateFractionDigits("3.14159", maxVal))
 	require.ErrorContains(t, rtp.ValidateFractionDigits("3.141592", maxVal), "3.141592 fails validation with length 6 > required fractionDigits 5")
+	require.NoError(t, rtp.ValidateFractionDigits("1.234567e+06", 0))
+	require.ErrorContains(t, rtp.ValidateFractionDigits("1e-07", maxVal), "1e-07 fails validation with length 7 > required fractionDigits 5")
 }
 
 func TestValidateTotalDigits(t *testing.T) {
@@ -128,4 +130,6 @@ func TestValidateTotalDigits(t *testing.T) {
 	require.NoError(t, rtp.ValidateTotalDigits("3.141", maxVal))
 	require.NoError(t, rtp.ValidateTotalDigits("3.1415", maxVal))
 	require.ErrorContains(t, rtp.ValidateTotalDigits("3.14159", maxVal), "3.14159 fails validation with length 6 > required totalDigits 5")
+	require.NoError(t, rtp.ValidateTotalDigits("1.234567e+06", 7))
+	require.ErrorContains(t, rtp.ValidateTotalDigits("1e+20", 18), "1e+20 fails validation with length 21 > required totalDigits 18")
 }

@@ -3,6 +3,7 @@ package rtp
 import (
 	"fmt"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 	"unicode/utf8"
@@ -111,8 +112,19 @@ func ValidateMaxExclusive(value int, maxValue int) error {
 	return nil
 }
 
+func plainDecimal(value string) string {
+	if !strings.ContainsAny(value, "eE") {
+		return value
+	}
+	f, err := strconv.ParseFloat(value, 64)
+	if err != nil {
+		return value
+	}
+	return strconv.FormatFloat(f, 'f', -1, 64)
+}
+
 func ValidateFractionDigits(value string, maxValue int) error {
-	splt := strings.Split(value, ".")
+	splt := strings.Split(plainDecimal(value), ".")
 	if len(splt) > 1 {
 		var strLength = utf8.RuneCountInString(splt[1])
 		if strLength > maxValue {
@@ -123,7 +135,7 @@ func ValidateFractionDigits(value string, maxValue int) error {
 }
 
 func ValidateTotalDigits(value string, maxValue int) error {
-	str := strings.ReplaceAll(value, ".", "")
+	str := strings.ReplaceAll(plainDecimal(value), ".", "")
 	var strLength = utf8.RuneCountInString(str)
 	if strLength > maxValue {
 		return fmt.Errorf("%s fails validation with length %v > required totalDigits %v", value, strLength, maxValue)
