@@ -135,7 +135,12 @@ func ValidateFractionDigits(value string, maxValue int) error {
 }
 
 func ValidateTotalDigits(value string, maxValue int) error {
-	str := strings.ReplaceAll(plainDecimal(value), ".", "")
+	// totalDigits counts neither the sign nor the zero before the decimal point.
+	str := strings.TrimLeft(plainDecimal(value), "+-")
+	if strings.HasPrefix(str, "0.") {
+		str = str[1:]
+	}
+	str = strings.ReplaceAll(str, ".", "")
 	var strLength = utf8.RuneCountInString(str)
 	if strLength > maxValue {
 		return fmt.Errorf("%s fails validation with length %v > required totalDigits %v", value, strLength, maxValue)
