@@ -1,3 +1,14 @@
+## v0.12.10 (Released 2026-12-31)
+
+BUG FIXES
+
+- rtp: count digits correctly for values written in exponent notation (#195)
+
+BUILD
+
+- Update `github.com/moov-io/base` to v0.69.4 (#194)
+- Update GitHub Actions workflow dependencies (#193)
+
 ## v0.12.6 (Released 2026-12-10)
 
 BUILD
